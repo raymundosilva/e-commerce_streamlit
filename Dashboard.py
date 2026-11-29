@@ -9,7 +9,7 @@ import locale
 locale.setlocale(locale.LC_ALL, 'pt_BR.utf8')
 
 st.set_page_config(page_title="Rai - Análise!!", page_icon=":chart:",layout="wide")
-st.sidebar.image('image.png')
+st.sidebar.image(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'image.png'))
 
 st.title(" :chart: ANÁLISE DE VENDAS E-COMMERCE")
 st.markdown('<style>div.block-container{padding-top:1rem;}</style>',unsafe_allow_html=True)
@@ -18,11 +18,11 @@ fl = st.file_uploader(":file_folder: Carregar um arquivo",type=(["csv","txt","xl
 if fl is not None:
     filename = fl.name
     st.write(filename)
-    df_original = pd.read_csv(filename, encoding = "utf-8", sep = ",", decimal = ",", thousands = ".")
+    df_original = pd.read_csv(fl, encoding = "utf-8", sep = ",", decimal = ",", thousands = ".")
     
 else:
-    os.chdir(r"C:\Users\mardo\anaconda3\envs\streamlitenv")
-    df_original = pd.read_csv("dataset.csv", encoding = "utf-8", sep = ",", decimal = ",", thousands = ".")
+    caminho_dataset = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset.csv")
+    df_original = pd.read_csv(caminho_dataset, encoding = "utf-8", sep = ",", decimal = ",", thousands = ".")
 
 df = df_original[['ID_Linha', 'ID_Pedido', 'Data_Pedido', 'Data_Envio', 'Modo_Envio', 'ID_Cliente', 'Nome_Cliente',
                   'Segmento', 'Pais', 'Cidade', 'Estado', 'Cep', 'Regiao', 'ID_Produto', 'Categoria', 'SubCategoria', 
